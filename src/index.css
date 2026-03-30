@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens — single source of truth for colors, glass, glow, forms */
+:root {
+  /* Colors */
+  --wynza-yellow: #38bdf8;
+  --wynza-black: #000000;
+  --wynza-white: #ffffff;
+  --cloud-blue: #7dd3fc;
+  --cloud-blue-hover: #38bdf8;
+  --color-primary: var(--wynza-yellow);
+  --color-surface: var(--wynza-black);
+
+  /* Glass — pure glassmorphism (blur + subtle border, no black/white tint) */
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-blur: 16px;
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-dark-bg: rgba(255, 255, 255, 0.08);
+  --glass-dark-blur: 20px;
+  --glass-dark-border: rgba(255, 255, 255, 0.1);
+  --glass-yellow-bg: rgba(56, 189, 248, 0.06);
+  --glass-yellow-blur: 16px;
+  --glass-yellow-border: rgba(56, 189, 248, 0.15);
+
+  /* Glow */
+  --glow-color: 56, 189, 248;
+  --glow-spread: 30px;
+  --glow-spread-lg: 60px;
+  --glow-opacity: 0.15;
+  --glow-opacity-lg: 0.05;
+  --glow-hover-spread: 20px;
+  --glow-hover-spread-lg: 40px;
+  --glow-hover-opacity: 0.25;
+  --glow-hover-opacity-lg: 0.1;
+
+  /* Forms */
+  --input-bg: rgba(255, 255, 255, 0.04);
+  --input-border: rgba(255, 255, 255, 0.08);
+  --input-focus-ring: rgba(56, 189, 248, 0.5);
+  --input-error-border: rgba(239, 68, 68, 0.6);
+  --radius-input: 0.75rem;
+  --radius-button: 9999px;
+
+  /* Semantic tokens for UI components (e.g. testimonial cards) */
+  --background: var(--wynza-black);
+  --foreground: var(--wynza-white);
+  --card: rgba(255, 255, 255, 0.06);
+  --card-foreground: var(--wynza-white);
+  --border: rgba(255, 255, 255, 0.12);
+  --primary: var(--wynza-yellow);
+  --muted-foreground: rgba(255, 255, 255, 0.5);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--wynza-black);
+    color: var(--wynza-white);
+    font-family: 'Raleway', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+  }
+
+  .glass-dark {
+    background: var(--glass-dark-bg);
+    backdrop-filter: blur(var(--glass-dark-blur));
+    -webkit-backdrop-filter: blur(var(--glass-dark-blur));
+    border: 1px solid var(--glass-dark-border);
+  }
+
+  .glass-yellow {
+    background: var(--glass-yellow-bg);
+    backdrop-filter: blur(var(--glass-yellow-blur));
+    -webkit-backdrop-filter: blur(var(--glass-yellow-blur));
+    border: 1px solid var(--glass-yellow-border);
+  }
+
+  .text-gradient-yellow {
+    background: linear-gradient(135deg, #7dd3fc 0%, #0ea5e9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-yellow {
+    box-shadow: 0 0 var(--glow-spread) rgba(var(--glow-color), var(--glow-opacity)),
+      0 0 var(--glow-spread-lg) rgba(var(--glow-color), var(--glow-opacity-lg));
+  }
+
+  .glow-yellow-hover:hover {
+    box-shadow: 0 0 var(--glow-hover-spread) rgba(var(--glow-color), var(--glow-hover-opacity)),
+      0 0 var(--glow-hover-spread-lg) rgba(var(--glow-color), var(--glow-hover-opacity-lg));
+  }
+
+  .border-glow {
+    border: 1px solid rgba(var(--glow-color), 0.2);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
